@@ -29,6 +29,7 @@ private val ESPACIOS = Regex("\\s+")
 fun contar(fichero: File, frecuencias: ConcurrentHashMap<String, Long>): Recuento {
     var lineas = 0L
     var palabras = 0L
+
     fichero.forEachLine { linea ->
         lineas++
         for (palabra in linea.split(ESPACIOS).filter { it.isNotEmpty() }) {
